@@ -1,0 +1,39 @@
+# Python / uv environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Generated release archives & build artifacts
+artifacts/
+reports/
+logs/
+
+# Machine-local overrides (contains your Windows username / local paths)
+*.local.toml
+.env
+.env.*
+
+# Windows paths accidentally created inside WSL
+/C:/
+/wsl$/
+nul
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.swp
+*.orig
+*.rej
+*.tmp
+*.log
+*~
+tmp/
+.tmp/
+tmp_*

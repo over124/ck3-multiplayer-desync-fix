@@ -1,0 +1,20 @@
+# Portable load-order / vanilla game path template.
+#
+# Copy this file to `constructor.load_order.local.toml` (ignored by Git) and
+# adjust `vanilla_root` to match your Crusader Kings III install folder.
+
+[paths]
+# Windows install paths are automatically translated to `/mnt/<drive>/...` under WSL.
+vanilla_root = "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Crusader Kings III"
+# Other examples:
+# vanilla_root = "D:\\SteamLibrary\\steamapps\\common\\Crusader Kings III"
+# vanilla_root = "/home/<user>/.steam/steam/steamapps/common/Crusader Kings III"
+
+[[mods]]
+id = "multiplayer_desync_fix"
+name = "Multiplayer Desync Fix"
+root = "mod/Multiplayer Desync Fix"
+
+[profiles]
+vanilla = ["vanilla"]
+constructor = ["vanilla", "multiplayer_desync_fix"]

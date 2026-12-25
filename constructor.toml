@@ -1,0 +1,20 @@
+[project]
+name = "CK3 Multiplayer Desync Fix Constructor"
+mod_name = "Multiplayer Desync Fix"
+mod_root = "mod/Multiplayer Desync Fix"
+outer_mod_filename = "Multiplayer Desync Fix.mod"
+
+[artifacts]
+root = "artifacts"
+dist = "dist"
+
+[validation]
+required_files = [
+    "descriptor.mod",
+    "thumbnail.png",
+]
+# Paradox script / GUI files checked for balanced braces and valid UTF-8.
+script_extensions = [".txt", ".gui", ".mod"]
+
+[package]
+zip_prefix = "Multiplayer_Desync_Fix"

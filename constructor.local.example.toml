@@ -1,0 +1,12 @@
+# Machine-local live deploy target.
+#
+# Copy this file to `constructor.local.toml` and replace `<windows-user>` with
+# your Windows username. `constructor.local.toml` is ignored by Git.
+
+[deploy]
+# WSL path to your Windows Paradox CK3 mod folder:
+target = "/mnt/c/Users/<windows-user>/Documents/Paradox Interactive/Crusader Kings III/mod/Multiplayer Desync Fix"
+
+# Optional: also write the outer `.mod` file in the parent `mod/` folder so
+# Paradox Launcher detects the local mod automatically.
+write_outer_mod_file = true

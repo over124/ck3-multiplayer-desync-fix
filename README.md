@@ -1,6 +1,6 @@
 # Multiplayer Desync Fix (CK3 1.21.2+ Florin)
 
-![Thumbnail](thumbnail.png)
+![Thumbnail](mod/Multiplayer%20Desync%20Fix/thumbnail.png)
 
 A fast, locked-speed multiplayer stability and desync-fix mod for **Crusader Kings III (`1.21.2` Florin)**, designed to eliminate common Out-of-Sync (OOS) crashes, stop automatic lag speed drops, fix the 1.21.x Silk Road Hotjoin/Resync OOS bug, and keep late-game multiplayer sessions fast and stutter-free.
 
@@ -42,6 +42,56 @@ A fast, locked-speed multiplayer stability and desync-fix mod for **Crusader Kin
    ```
 3. Make sure your `Multiplayer Desync Fix.mod` file points to that folder (or create a local mod in Paradox Launcher and copy the extracted files inside).
 4. Place **Multiplayer Desync Fix** at the **very bottom of your Load Order** and ensure all players use the exact same playset and load order.
+
+---
+
+## Repository Structure & Constructor Workflow
+
+This repository separates the **playable CK3 mod** (`mod/Multiplayer Desync Fix/`) from the standalone **Python/`uv` constructor CLI (`mdf`)** used for validation, testing, guarded live deployment (Windows + WSL), and release packaging:
+
+```text
+ck3-multiplayer-desync-fix/
+├── mod/Multiplayer Desync Fix/          # Source of truth for all CK3 mod files
+│   ├── descriptor.mod
+│   ├── thumbnail.png
+│   ├── common/
+│   ├── events/
+│   └── gui/
+├── src/mdf_constructor/                 # Standalone `mdf` CLI (zero external runtime deps)
+├── tests/                               # Automated pytest integrity checks
+├── constructor.toml                     # Central project, validation, and packaging config
+├── constructor.local.example.toml       # Template for machine-local deploy target
+└── constructor.load_order.example.toml  # Template for CK3 vanilla_root path
+```
+
+### Local Setup (WSL / Linux / Windows)
+
+```bash
+uv sync --dev
+uv run mdf inspect
+uv run mdf validate
+uv run mdf test
+```
+
+### Live Deploy to Paradox Mod Folder (Guarded)
+
+1. Copy `constructor.local.example.toml` to `constructor.local.toml` (ignored by Git) and set your Windows username:
+   ```toml
+   [deploy]
+   target = "/mnt/c/Users/<windows-user>/Documents/Paradox Interactive/Crusader Kings III/mod/Multiplayer Desync Fix"
+   write_outer_mod_file = true
+   ```
+2. Mirror the mod and auto-generate `Multiplayer Desync Fix.mod`:
+   ```bash
+   uv run mdf sync --yes
+   ```
+
+### Build a Release ZIP
+
+```bash
+uv run mdf package
+# Output: dist/Multiplayer_Desync_Fix_v2.2.zip
+```
 
 ---
 

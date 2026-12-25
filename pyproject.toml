@@ -1,0 +1,26 @@
+[project]
+name = "mdf-constructor"
+version = "2.2.0"
+description = "Standalone constructor workspace for the CK3 Multiplayer Desync Fix mod."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+mdf = "mdf_constructor.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mdf_constructor"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
