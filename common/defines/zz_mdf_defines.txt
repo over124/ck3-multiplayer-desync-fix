@@ -1,0 +1,105 @@
+﻿# Multiplayer Desync Fix v2.1 (CK3 1.21.2+ Fast & Locked-Speed Edition)
+# Fast smooth game speeds, locked game speed (never auto-drops), safe anti-desync pause
+# for Alt+Esc/Alt+Tab window freezes, activity burst smoothing, and native C++ anti-bloat.
+
+NGame = {
+	# Seconds per day for Speeds 1..5
+	# Vanilla: { 2.0  1.0  0.5  0.2  0.0 }
+	# Fast & smooth stepping: faster than vanilla on Speeds 1-4, full uncapped Speed 5.
+	GAME_SPEED_TICKS = {
+		1.5
+		0.75
+		0.35
+		0.15
+		0.0
+	}
+
+	# LOCK GAME SPEED: Prevent CK3 from EVER automatically lowering game speed when a client lags.
+	# Vanilla: 15
+	LAG_DECREASE_SPEED_DAYS = 9999
+
+	# ALT+ESC / FREEZE DESYNC SAFETY NET:
+	# Keeps the EXACT SAME game speed (never lowers it), but pauses if a player's window
+	# stalls (e.g. Alt+Esc / Alt+Tab) for 25+ game days so they catch up without triggering OOS.
+	# Vanilla: 30
+	LAG_PAUSE_DAYS = 25
+
+	# Extra reaction window for multiplayer events (matched by zz_mdf_travel_effects.txt).
+	# Vanilla: 90
+	MULTIPLAYER_EVENT_TIME_OUT = 180
+
+	# Slightly longer timeout for Royal Court events in multiplayer.
+	# Vanilla: 180
+	COURT_EVENT_TIME_OUT = 210
+
+	# Reduce Merit Pool GUI polling overhead in frames (1.20/1.21).
+	# Vanilla: 60
+	MERIT_GUI_UPDATE_INTERVAL = 120
+}
+
+NActivity = {
+	# Must be >= MULTIPLAYER_EVENT_TIME_OUT (180).
+	# Vanilla: 90
+	ACTIVITY_DESTROY_AFTER_COMPLETE_WAIT_DAYS = 180
+
+	# Prevent passive activity phases from hanging forever.
+	# Vanilla: 10
+	MAX_PHASE_YEARS_PASSIVE = 1
+
+	# Cut stall time waiting on non-required special guests in half.
+	# Vanilla: 90
+	MAX_PHASE_DELAY_DAYS = 45
+
+	# Spread out guest invite-response and travel-path bursts to eliminate single-day tick stutters.
+	# Vanilla: RATE = 4, BATCH_SIZE = 0.25, BATCH_MINIMUM = 25
+	INVITE_RESPOND_RATE = 5
+	INVITE_RESPOND_BATCH_SIZE = 0.20
+	INVITE_RESPOND_BATCH_MINIMUM = 12
+
+	# Give invited players extra time to accept invites.
+	# Vanilla: 14
+	PLAYER_ACTIVITY_INVITE_GRACE_TIME = 30
+}
+
+NCourt = {
+	# Keep AI courts leaner across the map so idle guests do not drag down daily/monthly ticks.
+	# Vanilla (7 tiers): { 0 0 6 8 12 20 36 }
+	MAX_COURTIERS_AND_GUESTS_PER_TIER = { 0 0 5 7 10 16 28 }
+}
+
+NOldAge = {
+	# Native C++ pool pruning (zero script overhead).
+	# Prevents idle unlanded pool nobodies from slowing late-game speed & bloating Hotjoin/Resync saves.
+	# Never affects players, landed rulers, or active courtiers.
+	# Vanilla: 0.1 and 2.0
+	HEALTH_PENALTY_PER_YEAR_IN_POOL = 0.30
+	ELDERLY_POOL_HEALTH_PENALTY = 3.5
+}
+
+NChildbirth = {
+	# Curb excess births among unused wandering pool characters to keep simulation fast.
+	# Never affects players, rulers, or active courts.
+	# Vanilla: 0.25
+	FERTILITY_IN_POOL_MULTIPLIER = 0.10
+}
+
+NMemories = {
+	# Expire non-player temporary memories sooner to reduce save bloat and monthly tick overhead.
+	# Played characters still retain memories for 1000 years.
+	# Vanilla: 10
+	DEFAULT_MEMORY_DURATION_YEARS = 6
+}
+
+NPortrait = {
+	# Update AI portrait weight less frequently (player stays every 1 year).
+	# Vanilla: 3
+	WEIGHT_UPDATE_YEAR_INTERVAL = 6
+
+	# Trim minor weight data on dead background characters without DNA to shrink save size for faster Hotjoin/Resync.
+	# Vanilla: 10
+	IGNORED_WEIGHT_DEVIATION_FOR_DEAD_WITHOUT_DNA = 25
+
+	# Prevent recursive ancestor portrait generation stutters when opening family views.
+	# Vanilla: 8
+	MAX_PORTRAIT_GENERATION_DEPTH = 4
+}

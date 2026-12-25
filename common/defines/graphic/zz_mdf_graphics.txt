@@ -1,0 +1,25 @@
+﻿# Multiplayer Desync Fix v2.1 (CK3 1.21.2+ Fast & Locked-Speed Edition)
+# Smooths client-side UI refreshes without throttling mesh recovery after Alt+Esc / Alt+Tab.
+
+NHud = {
+	# Mutually prime HUD refresh intervals (in frames) to keep UI thread lightweight.
+	# Vanilla: 20 and 21
+	CURRENCY_UPDATE_INTERVAL = 37
+	WARS_UPDATE_INTERVAL = 41
+}
+
+NMapModes = {
+	# Spread out heavy epidemic/legend map-mode redraws.
+	# Vanilla: 20
+	EPIDEMIC_LEGEND_MAP_UPDATE_DELAY_DAYS = 35
+}
+
+NGui = {
+	# Lighter message history in long multiplayer sessions.
+	# Vanilla: 75
+	MESSAGE_HISTORY_LOG_MAX_MESSAGES = 45
+
+	# Cap per-frame time spent on Find Title lookup to avoid tick hitches.
+	# Vanilla: 10
+	MAX_MS_FOR_FIND_TITLE_LOOKUP = 5
+}

@@ -1,0 +1,22 @@
+﻿# Multiplayer Desync Fix v2.0 (CK3 1.21.2+ Fast & Locked-Speed Edition)
+# Clean LIOS override of mp_delay_travel_plan (loads after 00_travel_effects.txt).
+# Doubles travel pause duration (90 -> 180 days) to match MULTIPLAYER_EVENT_TIME_OUT = 180,
+# preventing characters from resuming travel mid-event and breaking scopes/causing desyncs.
+# Travel still resumes immediately via vanilla mp_resume_travel_plan when an option is selected.
+
+mp_delay_travel_plan = {
+	hidden_effect = {
+		if = {
+			limit = { has_multiple_players = yes }
+			current_travel_plan ?= {
+				delay_travel_plan = {
+					days = $DAYS$
+				}
+				delay_travel_plan = {
+					days = $DAYS$
+					add = yes
+				}
+			}
+		}
+	}
+}

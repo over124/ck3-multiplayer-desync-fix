@@ -1,0 +1,114 @@
+﻿# Multiplayer Desync Fix v2.1 (CK3 1.21.2+ Fast & Locked-Speed Edition)
+# Eliminates daily tick choppiness and late-game speed stutter via strictly deterministic
+# AI scheduling, spouse-search caps, war retargeting intervals, and 1.21 Florin trade optimization.
+# Note: MINIMUM_TASKS_IN_TICK / MAX_TASKS_IN_TICK / MAX_TICK_STALENESS are kept at vanilla defaults
+# for maximum multiplayer AI-queue determinism across hotjoins and window stalls.
+
+NAI = {
+	# Relax low-tier AI (Unlanded, Baron, Count, Duke) update frequency while keeping
+	# Kings, Emperors, and Hegemons at full vanilla responsiveness (7 tier slots in 1.21).
+	# Vanilla SHORT:  { 7   30   14  7   7   7   7   }
+	# Vanilla MEDIUM: { 30  180  60  30  30  30  30  }
+	# Vanilla LONG:   { 60  1095 180 60  60  60  60  }
+	# Vanilla RARE:   { 180 720  360 180 180 180 180 }
+	SHORT_TASK_TICK = {
+		14
+		60
+		21
+		10
+		7
+		7
+		7
+	}
+
+	MEDIUM_TASK_TICK = {
+		60
+		300
+		90
+		45
+		30
+		30
+		30
+	}
+
+	LONG_TASK_TICK = {
+		120
+		1460
+		270
+		90
+		60
+		60
+		60
+	}
+
+	RARE_TASK_TICK = {
+		270
+		1095
+		450
+		240
+		180
+		180
+		180
+	}
+
+	# Trim heavy AI marriage-search scans across large late-game courts (7 tier slots in 1.21).
+	# Vanilla courts:     { 0 0 8 16 32 32 32 }
+	# Vanilla candidates: { 0 0 4  8 16 32 64 }
+	MAX_NUMBER_OF_COURTS_TO_SEARCH_FOR_SPOUSES = {
+		0
+		0
+		6
+		10
+		18
+		22
+		22
+	}
+
+	MAX_NUMBER_OF_SPOUSE_CANDIDATES = {
+		0
+		0
+		3
+		6
+		10
+		18
+		28
+	}
+
+	# Smooth out war army pathfinding and split/merge spikes during large wars & Crusades.
+	# Vanilla: WAR_STANCE = 30, SPLIT_MERGE = 14, TARGETS = 7, TARGETS_LOPSIDED = 14
+	UPDATE_WAR_STANCE_TICK = 45
+	UPDATE_SPLIT_MERGE_TICK = 21
+	UPDATE_TARGETS_TICK = 10
+	UPDATE_TARGETS_TICK_LOPSIDED = 21
+}
+
+NTrade = {
+	# CK3 1.21 (Florin) AI Trade Route optimization.
+	# Cuts costly all-markets-in-range scans that cause monthly speed stutters.
+
+	# Vanilla: 8 (each good scans every market in range)
+	AI_TRADE_GOOD_COUNTERPART_EVAL_COUNT = 4
+
+	# Vanilla: 6 months
+	AI_PROFIT_TRADE_ROUTE_CREATION_INTERVAL_MONTHS = 12
+	AI_DISTRIBUTION_TRADE_ROUTE_CREATION_INTERVAL_MONTHS = 12
+
+	# Vanilla: { 20 25 30 40 } (4 company sizes)
+	AI_MAX_MERCHANT_TRADE_ROUTE_LENGTH_PER_COMPANY_SIZE = {
+		15
+		18
+		22
+		28
+	}
+
+	# Vanilla: { 20 20 20 25 30 35 40 } (7 title tiers)
+	AI_MAX_REPUBLIC_TRADE_ROUTE_LENGTH = {
+		15
+		15
+		15
+		18
+		22
+		26
+		30
+	}
+}

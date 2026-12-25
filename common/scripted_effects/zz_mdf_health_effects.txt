@@ -1,0 +1,36 @@
+﻿# Multiplayer Desync Fix v2.0 (CK3 1.21.2+ Fast & Locked-Speed Edition)
+# Clean LIOS override of upgrade_infirm_to_incapable_effect (loads after 20_health_effects.txt).
+# Eliminates the outdated 240 KB events/harm_events.txt overwrite for full 1.21.2 & overhaul compatibility.
+
+upgrade_incapable_effect = {
+	random_list = {
+		33 = {
+			add_trait = dull
+			add_trait = wounded_1
+		}
+		33 = {
+			add_trait = lunatic_1
+			add_trait = wounded_2
+		}
+		33 = {
+			add_trait = blind
+			add_trait = wounded_3
+		}
+		1 = {
+			add_trait = shrewd
+		}
+	}
+	# Logging.
+	log_harm_event_incapability_as_variable_effect = yes
+}
+
+# Remove infirm when replacing incapable so that the player doesn't just immediately die.
+upgrade_infirm_to_incapable_effect = {
+	hidden_effect = {
+		if = {
+			limit = { has_trait = infirm }
+			remove_trait = infirm
+		}
+	}
+	upgrade_incapable_effect = yes
+}

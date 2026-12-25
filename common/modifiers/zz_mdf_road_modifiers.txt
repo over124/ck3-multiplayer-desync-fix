@@ -1,0 +1,20 @@
+﻿# Multiplayer Desync Fix v2.2 (CK3 1.21.2+ Fast & Locked-Speed Edition)
+# Clean LIOS override of the three Silk Road road modifiers (loads after 10_tgp_modifiers.txt).
+# Fixes the CK3 1.21.x multiplayer Hotjoin/Resync OOS (Provinces_LandedTitles_LivingCharacters_AI_Modifiers_Roads):
+# After hotjoining or resyncing mid-session, clients fail to apply road_construction_speed from
+# loaded road modifiers, causing Silk Road roads to upgrade at modified duration on the host
+# (45/180 months) while hotjoined clients wait for the unmodified base duration (60/240 months).
+# Removing road_construction_speed keeps road tier timers 100% deterministic across host, clients,
+# hotjoins, and resyncs while preserving all other Silk Road province, trade, and travel bonuses.
+
+silk_road_exceptional_bounty_road_modifier = {
+	icon = compass_positive
+}
+
+silk_road_steady_trading_road_modifier = {
+	icon = compass_positive
+}
+
+silk_road_hardship_road_modifier = {
+	icon = compass_negative
+}
