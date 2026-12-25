@@ -34,7 +34,17 @@ def sync_mod(config: ConstructorConfig, *, clean: bool = True) -> tuple[Path, Pa
     if clean and target.exists():
         shutil.rmtree(target)
 
-    shutil.copytree(config.mod_root, target, dirs_exist_ok=True)
+    # Copy file contents directly without copystat/chmod so deploying from WSL
+    # to Windows NTFS (/mnt/c/...) never fails with EPERM.
+    target.mkdir(parents=True, exist_ok=True)
+    for src_path in sorted(config.mod_root.rglob("*")):
+        rel = src_path.relative_to(config.mod_root)
+        dst_path = target / rel
+        if src_path.is_dir():
+            dst_path.mkdir(parents=True, exist_ok=True)
+        elif src_path.is_file():
+            dst_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src_path, dst_path)
 
     outer_path: Path | None = None
     if config.write_outer_mod_file:
