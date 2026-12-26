@@ -18,3 +18,7 @@ script_extensions = [".txt", ".gui", ".mod"]
 
 [package]
 zip_prefix = "Multiplayer_Desync_Fix"
+
+[steam]
+app_id = "1158310"
+published_file_id = "3857993672"

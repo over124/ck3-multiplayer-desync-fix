@@ -10,3 +10,10 @@ target = "/mnt/c/Users/<windows-user>/Documents/Paradox Interactive/Crusader Kin
 # Optional: also write the outer `.mod` file in the parent `mod/` folder so
 # Paradox Launcher detects the local mod automatically.
 write_outer_mod_file = true
+
+[steam]
+# Your Steam login username for `uv run mdf publish-steam --yes`.
+# Never store your password here — steamcmd caches your login after first Steam Guard auth.
+username = "<steam-username>"
+# Optional: custom steamcmd binary path (defaults to `steamcmd` on PATH).
+# steamcmd = "steamcmd"

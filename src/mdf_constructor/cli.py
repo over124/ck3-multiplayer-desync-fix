@@ -10,6 +10,7 @@ from pathlib import Path
 from .config import is_wsl, load_config, parse_descriptor
 from .deploy import sync_mod
 from .package import package_release
+from .steam import publish_to_steam
 from .validate import validate_mod
 
 
@@ -79,6 +80,32 @@ def _cmd_test(repo: Path | None, extra_args: list[str]) -> int:
     return subprocess.call(cmd, cwd=cfg.repo_root)
 
 
+def _cmd_publish_steam(
+    repo: Path | None,
+    *,
+    changenote: str,
+    yes: bool,
+    dry_run: bool,
+) -> int:
+    cfg = load_config(repo)
+    issues = validate_mod(cfg)
+    if issues:
+        print("Aborting Steam publish: mod validation failed. Run `uv run mdf validate` for details.")
+        return 1
+    if not yes and not dry_run:
+        print("Steam Workshop upload is guarded. Re-run with `--yes` (or `--dry-run` to inspect the VDF):")
+        print('  uv run mdf publish-steam --changenote "Update notes" --yes')
+        return 2
+
+    vdf_path, rc = publish_to_steam(cfg, changenote=changenote, dry_run=dry_run)
+    if dry_run:
+        print(f"Dry run: wrote Workshop VDF -> {vdf_path}")
+        return 0
+    if rc == 0:
+        print(f"Published to Steam Workshop (VDF: {vdf_path}).")
+    return rc
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="mdf",
@@ -95,6 +122,22 @@ def main(argv: list[str] | None = None) -> int:
     sync_parser.add_argument("--yes", action="store_true", help="Confirm live deploy.")
     sync_parser.add_argument("--no-clean", action="store_true", help="Do not delete target folder before copying.")
 
+    steam_parser = sub.add_parser(
+        "publish-steam",
+        help="Upload mod/ directly to Steam Workshop using steamcmd.",
+    )
+    steam_parser.add_argument(
+        "--changenote",
+        default="Updated mod files",
+        help="Steam Workshop change note for this upload.",
+    )
+    steam_parser.add_argument("--yes", action="store_true", help="Confirm live Steam Workshop upload.")
+    steam_parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Generate artifacts/workshop_upload.vdf without invoking steamcmd.",
+    )
+
     sub.add_parser("test", help="Run the pytest validation suite (extra flags forwarded to pytest).")
 
     args, unknown = parser.parse_known_args(argv)
@@ -109,6 +152,13 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_package(args.repo)
     if args.command == "sync":
         return _cmd_sync(args.repo, yes=args.yes, no_clean=args.no_clean)
+    if args.command == "publish-steam":
+        return _cmd_publish_steam(
+            args.repo,
+            changenote=args.changenote,
+            yes=args.yes,
+            dry_run=args.dry_run,
+        )
     if args.command == "test":
         return _cmd_test(args.repo, unknown)
     return 1

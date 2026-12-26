@@ -93,6 +93,22 @@ uv run mdf package
 # Output: dist/Multiplayer_Desync_Fix_v2.2.zip
 ```
 
+### Publish Directly to Steam Workshop (via `steamcmd`)
+
+1. Install `steamcmd` on Ubuntu/WSL once:
+   ```bash
+   sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install -y steamcmd
+   ```
+2. Add your Steam login username to `constructor.local.toml` (ignored by Git; never store your password):
+   ```toml
+   [steam]
+   username = "<steam-username>"
+   ```
+3. Run once to authenticate with Steam Guard (`steamcmd` caches your login afterward), or publish directly:
+   ```bash
+   uv run mdf publish-steam --changenote "Update description" --yes
+   ```
+
 ---
 
 ## Recommended Multiplayer Settings (All Players)

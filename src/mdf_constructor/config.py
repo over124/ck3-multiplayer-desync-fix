@@ -64,6 +64,7 @@ class ConstructorConfig:
     mod_name: str
     mod_root: Path
     outer_mod_filename: str
+    artifacts_dir: Path
     dist_dir: Path
     required_files: tuple[str, ...]
     script_extensions: tuple[str, ...]
@@ -71,6 +72,10 @@ class ConstructorConfig:
     deploy_target: Path | None
     write_outer_mod_file: bool
     vanilla_root: Path | None
+    steam_app_id: str | None
+    steam_published_file_id: str | None
+    steam_username: str | None
+    steamcmd_bin: str
     raw: dict[str, Any]
 
 
@@ -96,7 +101,9 @@ def load_config(repo_root: Path | None = None) -> ConstructorConfig:
     artifacts = data.get("artifacts", {})
     validation = data.get("validation", {})
     package = data.get("package", {})
+    steam = data.get("steam", {})
     deploy = local_data.get("deploy", {})
+    local_steam = local_data.get("steam", {})
 
     deploy_target_raw = deploy.get("target")
     deploy_target = resolve_host_path(deploy_target_raw) if deploy_target_raw else None
@@ -110,6 +117,7 @@ def load_config(repo_root: Path | None = None) -> ConstructorConfig:
         mod_name=project.get("mod_name", "Multiplayer Desync Fix"),
         mod_root=(root / project.get("mod_root", "mod/Multiplayer Desync Fix")).resolve(),
         outer_mod_filename=project.get("outer_mod_filename", "Multiplayer Desync Fix.mod"),
+        artifacts_dir=(root / artifacts.get("root", "artifacts")).resolve(),
         dist_dir=(root / artifacts.get("dist", "dist")).resolve(),
         required_files=tuple(validation.get("required_files", ("descriptor.mod", "thumbnail.png"))),
         script_extensions=tuple(validation.get("script_extensions", (".txt", ".gui", ".mod"))),
@@ -117,5 +125,11 @@ def load_config(repo_root: Path | None = None) -> ConstructorConfig:
         deploy_target=deploy_target,
         write_outer_mod_file=bool(deploy.get("write_outer_mod_file", True)),
         vanilla_root=vanilla_root,
+        steam_app_id=str(steam["app_id"]) if steam.get("app_id") else None,
+        steam_published_file_id=(
+            str(steam["published_file_id"]) if steam.get("published_file_id") else None
+        ),
+        steam_username=local_steam.get("username") or None,
+        steamcmd_bin=str(local_steam.get("steamcmd") or "steamcmd"),
         raw=data,
     )
